@@ -1,0 +1,39 @@
+<Window x:Class="Marketplace.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="GMWOG — онлайн-маркетплейс мелочёвки"
+        Width="1200" Height="780" MinWidth="980" MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}">
+    <DockPanel>
+        <!-- Шапка с меню -->
+        <Border DockPanel.Dock="Top" Background="{StaticResource AccentBrush}" Padding="16,6">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Left" Text="GMWOG" Foreground="White" FontSize="22" FontWeight="Bold"
+                           VerticalAlignment="Center" Margin="0,0,24,0"/>
+
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding UserTitle}" Foreground="White" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <Button Content="Вход" Style="{StaticResource NavButton}" Command="{Binding ShowLoginCommand}"
+                            Visibility="{Binding IsAuthenticated, Converter={StaticResource InverseBoolToVisibility}}"/>
+                    <Button Content="Регистрация" Style="{StaticResource NavButton}" Command="{Binding ShowRegisterCommand}"
+                            Visibility="{Binding IsAuthenticated, Converter={StaticResource InverseBoolToVisibility}}"/>
+                    <Button Content="Выйти" Style="{StaticResource NavButton}" Command="{Binding LogoutCommand}"
+                            Visibility="{Binding IsAuthenticated, Converter={StaticResource BoolToVisibility}}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Каталог" Style="{StaticResource NavButton}" Command="{Binding ShowCatalogCommand}"/>
+                    <Button Content="♥ Избранное" Style="{StaticResource NavButton}" Command="{Binding ShowFavoritesCommand}"/>
+                    <Button Content="🛒 Корзина" Style="{StaticResource NavButton}" Command="{Binding ShowCartCommand}"/>
+                    <Button Content="Мои заказы" Style="{StaticResource NavButton}" Command="{Binding ShowOrdersCommand}"/>
+                    <Button Content="⚙ Админка" Style="{StaticResource NavButton}" Command="{Binding ShowAdminCommand}"
+                            Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibility}}"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Текущая страница: View подбирается по типу ViewModel (DataTemplate в App.xaml) -->
+        <ContentControl Content="{Binding CurrentPage}" Margin="20"/>
+    </DockPanel>
+</Window>

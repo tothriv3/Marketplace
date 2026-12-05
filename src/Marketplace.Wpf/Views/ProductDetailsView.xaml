@@ -1,0 +1,102 @@
+<UserControl x:Class="Marketplace.Wpf.Views.ProductDetailsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <Button Content="← Назад" Style="{StaticResource LinkButton}" HorizontalAlignment="Left"
+                    Command="{Binding BackCommand}" Margin="0,0,0,8"/>
+
+            <Border Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="320"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Background="{StaticResource AccentLightBrush}" CornerRadius="10" Height="300">
+                        <Image Source="{Binding Product.ImagePath, Converter={StaticResource ImagePath}}" Stretch="Uniform" Margin="12"/>
+                    </Border>
+
+                    <StackPanel Grid.Column="1" Margin="24,0,0,0">
+                        <TextBlock Text="{Binding Product.Name}" Style="{StaticResource TitleText}" TextWrapping="Wrap" Margin="0"/>
+                        <TextBlock Text="{Binding Product.CategoryName}" Style="{StaticResource MutedText}"/>
+                        <TextBlock Foreground="#D08A00" FontSize="16" Margin="0,6,0,0">
+                            <TextBlock.Text>
+                                <MultiBinding Converter="{StaticResource Rating}">
+                                    <Binding Path="Product.AverageRating"/>
+                                    <Binding Path="Product.ReviewsCount"/>
+                                </MultiBinding>
+                            </TextBlock.Text>
+                        </TextBlock>
+
+                        <TextBlock Text="{Binding Product.Price, StringFormat={}{0:N2} ₽}" FontSize="28" FontWeight="Bold" Margin="0,12,0,0"/>
+                        <TextBlock Text="{Binding Product.PackText}" Style="{StaticResource MutedText}"
+                                   Visibility="{Binding Product.PackText, Converter={StaticResource NullToCollapsed}}"/>
+                        <TextBlock Text="{Binding Product.AvailabilityText}" Style="{StaticResource MutedText}"/>
+
+                        <TextBlock Text="{Binding Product.Description}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                            <Button Content="−" Width="36" Command="{Binding DecreaseCommand}"/>
+                            <TextBlock Text="{Binding Quantity}" Width="40" TextAlignment="Center" VerticalAlignment="Center" FontSize="16"/>
+                            <Button Content="+" Width="36" Command="{Binding IncreaseCommand}" Margin="0,0,16,0"/>
+
+                            <Button Content="В корзину" Style="{StaticResource PrimaryButton}" Command="{Binding AddToCartCommand}"
+                                    IsEnabled="{Binding Product.CanBuy}"/>
+                            <Button Content="Купить сейчас" Command="{Binding BuyNowCommand}" IsEnabled="{Binding Product.CanBuy}"/>
+                            <Button Content="♥ В избранное" Command="{Binding AddToFavoritesCommand}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Отзывы -->
+            <TextBlock Text="Отзывы" Style="{StaticResource TitleText}" Margin="0,20,0,8"/>
+
+            <Border Style="{StaticResource Card}" Margin="0,0,0,12"
+                    Visibility="{Binding IsAuthenticated, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel>
+                    <TextBlock Text="Ваша оценка и отзыв" Style="{StaticResource SubtitleText}" Margin="0,0,0,6"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Оценка:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <ComboBox ItemsSource="{Binding RatingOptions}" SelectedItem="{Binding MyRating}" Width="70"/>
+                        <TextBlock Text="из 5" VerticalAlignment="Center" Margin="8,0,0,0" Style="{StaticResource MutedText}"/>
+                    </StackPanel>
+                    <TextBox Text="{Binding MyComment, UpdateSourceTrigger=PropertyChanged}" Margin="0,8,0,0"
+                             Height="70" TextWrapping="Wrap" AcceptsReturn="True" MaxLength="1000"
+                             VerticalScrollBarVisibility="Auto"/>
+                    <Button Content="Отправить" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left"
+                            Margin="0,8,0,0" Command="{Binding SubmitReviewCommand}"/>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Войдите, чтобы оставить отзыв." Style="{StaticResource MutedText}" Margin="0,0,0,12"
+                       Visibility="{Binding IsAuthenticated, Converter={StaticResource InverseBoolToVisibility}}"/>
+
+            <ItemsControl ItemsSource="{Binding Reviews}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,8">
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="Удалить" Style="{StaticResource DangerButton}"
+                                        VerticalAlignment="Top" CommandParameter="{Binding}"
+                                        Command="{Binding DataContext.DeleteReviewCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        Visibility="{Binding DataContext.IsAdmin, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource BoolToVisibility}}"/>
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding UserLogin}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding Stars}" Foreground="#D08A00" Margin="10,0,0,0"/>
+                                        <TextBlock Text="{Binding CreatedAt, StringFormat={}{0:dd.MM.yyyy HH:mm}}"
+                                                   Style="{StaticResource MutedText}" Margin="10,1,0,0"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Comment}" TextWrapping="Wrap" Margin="0,4,0,0"
+                                               Visibility="{Binding Comment, Converter={StaticResource NullToCollapsed}}"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

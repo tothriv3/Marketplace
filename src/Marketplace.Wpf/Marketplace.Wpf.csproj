@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Marketplace.Wpf</RootNamespace>
+    <AssemblyName>Marketplace.Wpf</AssemblyName>
+    <!-- позволяет собирать проект и не на Windows (например, в CI) -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Marketplace.Shared\Marketplace.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Картинки товаров лежат в проекте и копируются рядом с exe. В БД хранится только имя файла. -->
+    <None Update="Images\**\*.*" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

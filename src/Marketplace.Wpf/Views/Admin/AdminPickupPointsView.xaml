@@ -1,0 +1,33 @@
+<UserControl x:Class="Marketplace.Wpf.Views.Admin.AdminPickupPointsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <Border DockPanel.Dock="Right" Width="330" Style="{StaticResource Card}" Margin="12,0,0,0" VerticalAlignment="Top">
+            <StackPanel>
+                <TextBlock Text="Пункт выдачи" Style="{StaticResource SubtitleText}" Margin="0"/>
+                <TextBlock Text="Название" Style="{StaticResource FieldLabel}"/>
+                <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Адрес" Style="{StaticResource FieldLabel}"/>
+                <TextBox Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Часы работы" Style="{StaticResource FieldLabel}"/>
+                <TextBox Text="{Binding Hours, UpdateSourceTrigger=PropertyChanged}"/>
+                <CheckBox Content="Работает (доступен для выбора)" IsChecked="{Binding IsActive}" Margin="0,10,0,0"/>
+                <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                    <Button Content="Сохранить" Style="{StaticResource PrimaryButton}" Command="{Binding SaveCommand}"/>
+                    <Button Content="Новый" Command="{Binding NewCommand}"/>
+                </StackPanel>
+                <TextBlock Text="ПВЗ не удаляются, а выключаются: на них ссылаются старые заказы."
+                           Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,10,0,0"/>
+            </StackPanel>
+        </Border>
+        <DataGrid ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="45"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="160"/>
+                <DataGridTextColumn Header="Адрес" Binding="{Binding Address}" Width="*"/>
+                <DataGridTextColumn Header="Часы" Binding="{Binding WorkingHours}" Width="110"/>
+                <DataGridCheckBoxColumn Header="Работает" Binding="{Binding IsActive}" Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

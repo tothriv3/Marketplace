@@ -1,0 +1,41 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{4EB4F633-44DF-4335-9D19-3B7EF147FEA6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Marketplace.Shared", "src\Marketplace.Shared\Marketplace.Shared.csproj", "{7AD75CD2-8778-492B-8F10-199CE2E224F5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Marketplace.Api", "src\Marketplace.Api\Marketplace.Api.csproj", "{9823055B-8EC3-4FE8-8F76-9925AB57B50B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Marketplace.Wpf", "src\Marketplace.Wpf\Marketplace.Wpf.csproj", "{C3A1E7B2-5D4F-4A86-9B2E-6F1D8A3C7E15}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7AD75CD2-8778-492B-8F10-199CE2E224F5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7AD75CD2-8778-492B-8F10-199CE2E224F5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7AD75CD2-8778-492B-8F10-199CE2E224F5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7AD75CD2-8778-492B-8F10-199CE2E224F5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9823055B-8EC3-4FE8-8F76-9925AB57B50B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9823055B-8EC3-4FE8-8F76-9925AB57B50B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9823055B-8EC3-4FE8-8F76-9925AB57B50B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9823055B-8EC3-4FE8-8F76-9925AB57B50B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C3A1E7B2-5D4F-4A86-9B2E-6F1D8A3C7E15}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C3A1E7B2-5D4F-4A86-9B2E-6F1D8A3C7E15}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C3A1E7B2-5D4F-4A86-9B2E-6F1D8A3C7E15}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C3A1E7B2-5D4F-4A86-9B2E-6F1D8A3C7E15}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{7AD75CD2-8778-492B-8F10-199CE2E224F5} = {4EB4F633-44DF-4335-9D19-3B7EF147FEA6}
+		{9823055B-8EC3-4FE8-8F76-9925AB57B50B} = {4EB4F633-44DF-4335-9D19-3B7EF147FEA6}
+		{C3A1E7B2-5D4F-4A86-9B2E-6F1D8A3C7E15} = {4EB4F633-44DF-4335-9D19-3B7EF147FEA6}
+	EndGlobalSection
+EndGlobal

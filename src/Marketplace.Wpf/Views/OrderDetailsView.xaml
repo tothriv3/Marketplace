@@ -1,0 +1,64 @@
+<UserControl x:Class="Marketplace.Wpf.Views.OrderDetailsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="860" HorizontalAlignment="Left">
+            <Button Content="← Назад" Style="{StaticResource LinkButton}" HorizontalAlignment="Left"
+                    Command="{Binding BackCommand}" Margin="0,0,0,8"/>
+
+            <TextBlock Text="{Binding Order.Id, StringFormat='Заказ №{0}'}" Style="{StaticResource TitleText}"/>
+
+            <Border Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="160"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Дата оформления" Style="{StaticResource MutedText}" Margin="0,3"/>
+                    <TextBlock Grid.Column="1" Text="{Binding Order.CreatedAt, StringFormat={}{0:dd.MM.yyyy HH:mm}}" Margin="0,3"/>
+
+                    <TextBlock Grid.Row="1" Text="Статус" Style="{StaticResource MutedText}" Margin="0,3"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Order.StatusName}" FontWeight="SemiBold"
+                               Foreground="{StaticResource AccentBrush}" Margin="0,3"/>
+
+                    <TextBlock Grid.Row="2" Text="Способ получения" Style="{StaticResource MutedText}" Margin="0,3"/>
+                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Order.DeliveryMethodName}" Margin="0,3"/>
+
+                    <TextBlock Grid.Row="3" Text="Куда" Style="{StaticResource MutedText}" Margin="0,3"/>
+                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Order.DeliveryInfo}" TextWrapping="Wrap" Margin="0,3"/>
+                </Grid>
+            </Border>
+
+            <TextBlock Text="Состав заказа" Style="{StaticResource SubtitleText}" Margin="0,16,0,6"/>
+            <DataGrid ItemsSource="{Binding Order.Items}">
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Width="56">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Image Source="{Binding ImagePath, Converter={StaticResource ImagePath}}" Height="28"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Товар" Binding="{Binding ProductName}" Width="*"/>
+                    <DataGridTextColumn Header="Цена на момент покупки" Binding="{Binding UnitPrice, StringFormat={}{0:N2} ₽}" Width="180"/>
+                    <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="80"/>
+                    <DataGridTextColumn Header="Сумма" Binding="{Binding LineTotal, Mode=OneWay, StringFormat={}{0:N2} ₽}" Width="120"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <DockPanel Margin="0,12,0,0">
+                <Button DockPanel.Dock="Left" Content="Отменить заказ" Style="{StaticResource DangerButton}"
+                        Command="{Binding CancelOrderCommand}"
+                        Visibility="{Binding CanCancel, Converter={StaticResource BoolToVisibility}}"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <TextBlock Text="Итого: " FontSize="18"/>
+                    <TextBlock Text="{Binding Order.TotalAmount, StringFormat={}{0:N2} ₽}" FontSize="20" FontWeight="Bold"/>
+                </StackPanel>
+            </DockPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
