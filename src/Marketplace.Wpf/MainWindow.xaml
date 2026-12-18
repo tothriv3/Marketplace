@@ -27,6 +27,8 @@
                     <Button Content="♥ Избранное" Style="{StaticResource NavButton}" Command="{Binding ShowFavoritesCommand}"/>
                     <Button Content="🛒 Корзина" Style="{StaticResource NavButton}" Command="{Binding ShowCartCommand}"/>
                     <Button Content="Мои заказы" Style="{StaticResource NavButton}" Command="{Binding ShowOrdersCommand}"/>
+                    <Button Content="⚙ Админка" Style="{StaticResource NavButton}" Command="{Binding ShowAdminCommand}"
+                            Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibility}}"/>
                 </StackPanel>
             </DockPanel>
         </Border>

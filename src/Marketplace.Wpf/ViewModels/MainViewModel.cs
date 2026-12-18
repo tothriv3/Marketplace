@@ -1,6 +1,7 @@
 using System.Windows.Input;
 using Marketplace.Wpf.Infrastructure;
 using Marketplace.Wpf.Services;
+using Marketplace.Wpf.ViewModels.Admin;
 
 namespace Marketplace.Wpf.ViewModels;
 
@@ -17,6 +18,7 @@ public class MainViewModel : ViewModelBase, INavigator
         ShowFavoritesCommand = new AsyncRelayCommand(() => OpenProtectedAsync(() => new FavoritesViewModel(this)));
         ShowCartCommand = new AsyncRelayCommand(() => OpenProtectedAsync(() => new CartViewModel(this)));
         ShowOrdersCommand = new AsyncRelayCommand(() => OpenProtectedAsync(() => new OrdersViewModel(this)));
+        ShowAdminCommand = new AsyncRelayCommand(() => NavigateAsync(new AdminViewModel(this)), () => IsAdmin);
         ShowLoginCommand = new AsyncRelayCommand(() => NavigateAsync(new LoginViewModel(this)));
         ShowRegisterCommand = new AsyncRelayCommand(() => NavigateAsync(new RegisterViewModel(this)));
         LogoutCommand = new AsyncRelayCommand(LogoutAsync);
@@ -38,6 +40,7 @@ public class MainViewModel : ViewModelBase, INavigator
     public ICommand ShowFavoritesCommand { get; }
     public ICommand ShowCartCommand { get; }
     public ICommand ShowOrdersCommand { get; }
+    public ICommand ShowAdminCommand { get; }
     public ICommand ShowLoginCommand { get; }
     public ICommand ShowRegisterCommand { get; }
     public ICommand LogoutCommand { get; }

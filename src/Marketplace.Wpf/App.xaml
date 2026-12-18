@@ -3,7 +3,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:inf="clr-namespace:Marketplace.Wpf.Infrastructure"
              xmlns:vm="clr-namespace:Marketplace.Wpf.ViewModels"
-             xmlns:v="clr-namespace:Marketplace.Wpf.Views">
+             xmlns:avm="clr-namespace:Marketplace.Wpf.ViewModels.Admin"
+             xmlns:v="clr-namespace:Marketplace.Wpf.Views"
+             xmlns:av="clr-namespace:Marketplace.Wpf.Views.Admin">
     <Application.Resources>
         <ResourceDictionary>
 
@@ -177,6 +179,7 @@
             <DataTemplate DataType="{x:Type vm:CheckoutViewModel}"><v:CheckoutView/></DataTemplate>
             <DataTemplate DataType="{x:Type vm:OrdersViewModel}"><v:OrdersView/></DataTemplate>
             <DataTemplate DataType="{x:Type vm:OrderDetailsViewModel}"><v:OrderDetailsView/></DataTemplate>
+            <DataTemplate DataType="{x:Type avm:AdminViewModel}"><av:AdminView/></DataTemplate>
 
         </ResourceDictionary>
     </Application.Resources>
