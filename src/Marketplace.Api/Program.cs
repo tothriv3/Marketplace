@@ -48,7 +48,8 @@ builder.Services.AddScoped<IFavoriteService, FavoriteService>();
 builder.Services.AddScoped<IPickupPointService, PickupPointService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 
-builder.Services.AddControllers();
+// Проверку полей делают сервисы (с русскими сообщениями), поэтому отключаем неявный [Required]
+builder.Services.AddControllers(o => o.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true);
 
 // ---------- Swagger с кнопкой Authorize ----------
 builder.Services.AddEndpointsApiExplorer();
