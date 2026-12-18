@@ -16,6 +16,7 @@ public class CatalogViewModel : ViewModelBase
     private bool _onlyAvailable;
     private CategoryDto? _selectedCategory;
     private SortOption _selectedSort;
+    private bool _suppressReload; // чтобы не дёргать API при программной смене фильтров
 
     public CatalogViewModel(INavigator nav)
     {
@@ -48,19 +49,19 @@ public class CatalogViewModel : ViewModelBase
     public bool OnlyAvailable
     {
         get => _onlyAvailable;
-        set { if (SetProperty(ref _onlyAvailable, value)) _ = LoadProductsAsync(); }
+        set { if (SetProperty(ref _onlyAvailable, value) && !_suppressReload) _ = LoadProductsAsync(); }
     }
 
     public CategoryDto? SelectedCategory
     {
         get => _selectedCategory;
-        set { if (SetProperty(ref _selectedCategory, value)) _ = LoadProductsAsync(); }
+        set { if (SetProperty(ref _selectedCategory, value) && !_suppressReload) _ = LoadProductsAsync(); }
     }
 
     public SortOption SelectedSort
     {
         get => _selectedSort;
-        set { if (SetProperty(ref _selectedSort, value)) _ = LoadProductsAsync(); }
+        set { if (SetProperty(ref _selectedSort, value) && !_suppressReload) _ = LoadProductsAsync(); }
     }
 
     public ICommand SearchCommand { get; }
@@ -73,12 +74,20 @@ public class CatalogViewModel : ViewModelBase
     public override async Task LoadAsync()
     {
         var categories = await App.Api.GetAsync<List<CategoryDto>>("api/categories");
-        Categories.Clear();
-        Categories.Add(new CategoryDto { Id = 0, Name = "Все категории" });
-        foreach (var c in categories) Categories.Add(c);
+        var selectedId = SelectedCategory?.Id ?? 0;   // при возврате «Назад» фильтр сохраняется
 
-        _selectedCategory = Categories[0];
-        OnPropertyChanged(nameof(SelectedCategory));
+        _suppressReload = true;
+        try
+        {
+            Categories.Clear();
+            Categories.Add(new CategoryDto { Id = 0, Name = "Все категории" });
+            foreach (var c in categories) Categories.Add(c);
+            SelectedCategory = Categories.FirstOrDefault(c => c.Id == selectedId) ?? Categories[0];
+        }
+        finally
+        {
+            _suppressReload = false;
+        }
 
         await LoadProductsAsync();
     }
@@ -109,13 +118,18 @@ public class CatalogViewModel : ViewModelBase
 
     private async Task ResetAsync()
     {
-        _searchText = _minPrice = _maxPrice = "";
-        _onlyAvailable = false;
-        _selectedCategory = Categories.FirstOrDefault();
-        _selectedSort = SortOptions[0];
-        foreach (var name in new[] { nameof(SearchText), nameof(MinPrice), nameof(MaxPrice),
-                     nameof(OnlyAvailable), nameof(SelectedCategory), nameof(SelectedSort) })
-            OnPropertyChanged(name);
+        _suppressReload = true;
+        try
+        {
+            SearchText = MinPrice = MaxPrice = "";
+            OnlyAvailable = false;
+            SelectedCategory = Categories.FirstOrDefault();
+            SelectedSort = SortOptions[0];
+        }
+        finally
+        {
+            _suppressReload = false;
+        }
         await LoadProductsAsync();
     }
 

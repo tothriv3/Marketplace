@@ -1,0 +1,60 @@
+<UserControl x:Class="Marketplace.Wpf.Views.Admin.AdminOrdersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Text="Статус:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <ComboBox ItemsSource="{Binding FilterStatuses}" SelectedItem="{Binding FilterStatus}"
+                      DisplayMemberPath="Name" Width="190"/>
+            <CheckBox Content="Сначала новые" IsChecked="{Binding NewestFirst}" Margin="16,0"/>
+            <Button Content="⟳ Обновить" Command="{Binding RefreshCommand}"/>
+        </StackPanel>
+
+        <Border DockPanel.Dock="Right" Width="360" Style="{StaticResource Card}" Margin="12,0,0,0"
+                Visibility="{Binding Details, Converter={StaticResource NullToCollapsed}}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="{Binding Details.Id, StringFormat='Заказ №{0}'}" Style="{StaticResource SubtitleText}" Margin="0"/>
+                    <TextBlock Text="{Binding Details.UserLogin, StringFormat='Покупатель: {0}'}"/>
+                    <TextBlock Text="{Binding Details.CreatedAt, StringFormat='Дата: {0:dd.MM.yyyy HH:mm}'}"/>
+                    <TextBlock Text="{Binding Details.DeliveryInfo, Mode=OneWay}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+
+                    <ItemsControl ItemsSource="{Binding Details.Items}" Margin="0,10,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel Margin="0,2">
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding LineTotal, Mode=OneWay, StringFormat={}{0:N2} ₽}"/>
+                                    <TextBlock TextTrimming="CharacterEllipsis">
+                                        <TextBlock.Text>
+                                            <MultiBinding StringFormat="{}{0} × {1}">
+                                                <Binding Path="ProductName"/>
+                                                <Binding Path="Quantity"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{Binding Details.TotalAmount, StringFormat='Итого: {0:N2} ₽'}" FontWeight="Bold" Margin="0,8,0,0"/>
+
+                    <TextBlock Text="Новый статус" Style="{StaticResource FieldLabel}" Margin="0,14,0,3"/>
+                    <ComboBox ItemsSource="{Binding Statuses}" SelectedItem="{Binding NewStatus}" DisplayMemberPath="Name"/>
+                    <Button Content="Применить статус" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left"
+                            Margin="0,10,0,0" Command="{Binding ApplyStatusCommand}"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <DataGrid ItemsSource="{Binding Orders}" SelectedItem="{Binding Selected}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding CreatedAt, StringFormat={}{0:dd.MM.yyyy HH:mm}}" Width="125"/>
+                <DataGridTextColumn Header="Покупатель" Binding="{Binding UserLogin}" Width="100"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="140"/>
+                <DataGridTextColumn Header="Сумма" Binding="{Binding TotalAmount, StringFormat={}{0:N2}}" Width="90"/>
+                <DataGridTextColumn Header="Получение" Binding="{Binding DeliveryMethodName}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

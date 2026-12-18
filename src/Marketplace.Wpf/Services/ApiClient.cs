@@ -40,8 +40,15 @@ public class ApiClient
     public Task<T> PatchAsync<T>(string url, object body) => SendAsync<T>(HttpMethod.Patch, url, body);
     public Task<T> DeleteAsync<T>(string url) => SendAsync<T>(HttpMethod.Delete, url, null);
 
-    public Task PostAsync(string url, object? body = null) => SendRawAsync(HttpMethod.Post, url, body);
-    public Task DeleteAsync(string url) => SendRawAsync(HttpMethod.Delete, url, null);
+    public async Task PostAsync(string url, object? body = null)
+    {
+        using var _ = await SendRawAsync(HttpMethod.Post, url, body);
+    }
+
+    public async Task DeleteAsync(string url)
+    {
+        using var _ = await SendRawAsync(HttpMethod.Delete, url, null);
+    }
 
     private async Task<T> SendAsync<T>(HttpMethod method, string url, object? body)
     {

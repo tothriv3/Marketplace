@@ -16,6 +16,13 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
+        // Любая непредвиденная ошибка — сообщение вместо падения приложения
+        DispatcherUnhandledException += (_, args) =>
+        {
+            MessageBox.Show(args.Exception.Message, "Непредвиденная ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            args.Handled = true;
+        };
+
         var main = new MainViewModel();
         var window = new MainWindow { DataContext = main };
         window.Show();

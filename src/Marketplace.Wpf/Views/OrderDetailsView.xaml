@@ -46,7 +46,7 @@
                     <DataGridTextColumn Header="Товар" Binding="{Binding ProductName}" Width="*"/>
                     <DataGridTextColumn Header="Цена на момент покупки" Binding="{Binding UnitPrice, StringFormat={}{0:N2} ₽}" Width="180"/>
                     <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="80"/>
-                    <DataGridTextColumn Header="Сумма" Binding="{Binding LineTotal, StringFormat={}{0:N2} ₽}" Width="120"/>
+                    <DataGridTextColumn Header="Сумма" Binding="{Binding LineTotal, Mode=OneWay, StringFormat={}{0:N2} ₽}" Width="120"/>
                 </DataGrid.Columns>
             </DataGrid>
 
