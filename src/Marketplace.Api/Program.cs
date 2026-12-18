@@ -41,6 +41,9 @@ builder.Services.AddAuthorization();
 
 // ---------- Сервисы бизнес-логики ----------
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<ICatalogService, CatalogService>();
+builder.Services.AddScoped<IReviewService, ReviewService>();
+builder.Services.AddScoped<IPickupPointService, PickupPointService>();
 
 builder.Services.AddControllers();
 
