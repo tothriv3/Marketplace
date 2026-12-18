@@ -1,0 +1,36 @@
+<UserControl x:Class="Marketplace.Wpf.Views.Admin.AdminView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:av="clr-namespace:Marketplace.Wpf.Views.Admin">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="Панель администратора" Style="{StaticResource TitleText}"/>
+
+        <TabControl FontSize="14" Padding="12">
+
+            <!-- ======================= Товары ======================= -->
+            <TabItem Header="Товары">
+                <av:AdminProductsView DataContext="{Binding Products}"/>
+            </TabItem>
+
+            <!-- ====================== Категории ====================== -->
+            <TabItem Header="Категории">
+                <av:AdminCategoriesView DataContext="{Binding Categories}"/>
+            </TabItem>
+
+            <!-- ========================= ПВЗ ========================= -->
+            <TabItem Header="Пункты выдачи">
+                <av:AdminPickupPointsView DataContext="{Binding PickupPoints}"/>
+            </TabItem>
+
+            <!-- ======================== Заказы ======================== -->
+            <TabItem Header="Заказы">
+                <av:AdminOrdersView DataContext="{Binding Orders}"/>
+            </TabItem>
+
+            <!-- ======================== Отзывы ======================== -->
+            <TabItem Header="Отзывы">
+                <av:AdminReviewsView DataContext="{Binding Reviews}"/>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</UserControl>
