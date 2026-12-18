@@ -26,7 +26,7 @@
                     <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="150"/>
                     <DataGridTextColumn Header="Товаров, шт." Binding="{Binding ItemsCount}" Width="100"/>
                     <DataGridTextColumn Header="Сумма" Binding="{Binding TotalAmount, StringFormat={}{0:N2} ₽}" Width="110"/>
-                    <DataGridTextColumn Header="Куда" Binding="{Binding DeliveryInfo}" Width="*"/>
+                    <DataGridTextColumn Header="Куда" Binding="{Binding DeliveryInfo, Mode=OneWay}" Width="*"/>
                     <DataGridTemplateColumn Width="110">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>

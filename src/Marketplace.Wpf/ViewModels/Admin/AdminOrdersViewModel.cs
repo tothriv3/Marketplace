@@ -80,7 +80,7 @@ public class AdminOrdersViewModel : ViewModelBase
         foreach (var o in orders) Orders.Add(o);
         _selected = Orders.FirstOrDefault(o => o.Id == selectedId);
         OnPropertyChanged(nameof(Selected));
-        if (_selected is null) Details = null;
+        await LoadDetailsAsync(); // очистка списка сбрасывает выделение — восстанавливаем панель деталей
     }
 
     private async Task LoadDetailsAsync()
